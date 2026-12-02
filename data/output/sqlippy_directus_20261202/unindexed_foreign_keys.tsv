@@ -1,0 +1,145 @@
+table_name	constraint_name	production_definition
+Aliquoting_Data	aliquoting_data_aliquot_volume_unit_foreign	FOREIGN KEY (aliquot_volume_unit) REFERENCES "SI_Units"(id)
+Aliquoting_Data	aliquoting_data_parent_container_foreign	FOREIGN KEY (parent_container) REFERENCES "Containers"(id)
+Aliquoting_Data	aliquoting_data_parent_sample_container_foreign	FOREIGN KEY (parent_sample_container) REFERENCES "Containers"(id)
+Aliquoting_Data	aliquoting_data_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Aliquoting_Data	aliquoting_data_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Batch_Types	batch_types_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Batch_Types	batch_types_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Batches	batches_batch_type_foreign	FOREIGN KEY (batch_type) REFERENCES "Batch_Types"(id) ON DELETE SET NULL
+Batches	batches_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Batches	batches_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Brands	brands_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Brands	brands_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Buildings	buildings_university_foreign	FOREIGN KEY (university) REFERENCES "Universities"(id) ON DELETE SET NULL
+Buildings	buildings_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Buildings	buildings_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Container_Models	container_models_brand_foreign	FOREIGN KEY (brand) REFERENCES "Brands"(id)
+Container_Models	container_models_container_type_foreign	FOREIGN KEY (container_type) REFERENCES "Container_Types"(id)
+Container_Models	container_models_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Container_Models	container_models_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Container_Models	container_models_volume_unit_foreign	FOREIGN KEY (volume_unit) REFERENCES "SI_Units"(id)
+Container_Rules	container_rules_child_container_foreign	FOREIGN KEY (child_container) REFERENCES "Container_Models"(id)
+Container_Rules	container_rules_parent_container_foreign	FOREIGN KEY (parent_container) REFERENCES "Container_Models"(id)
+Container_Rules	container_rules_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Container_Rules	container_rules_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Container_Types	container_types_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Container_Types	container_types_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Containers	containers_container_model_foreign	FOREIGN KEY (container_model) REFERENCES "Container_Models"(id)
+Containers	containers_location_foreign	FOREIGN KEY (location) REFERENCES "Universities"(id) ON DELETE SET NULL
+Containers	containers_parent_container_foreign	FOREIGN KEY (parent_container) REFERENCES "Containers"(id)
+Containers	containers_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Containers	containers_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Curation_Data	curation_data_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Curation_Data	curation_data_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Dried_Samples_Data	dried_samples_data_batch_foreign	FOREIGN KEY (batch) REFERENCES "Batches"(id) ON DELETE SET NULL
+Dried_Samples_Data	dried_samples_data_field_data_foreign	FOREIGN KEY (field_data) REFERENCES "Field_Data"(id) ON DELETE SET NULL
+Dried_Samples_Data	dried_samples_data_parent_container_foreign	FOREIGN KEY (parent_container) REFERENCES "Containers"(id)
+Dried_Samples_Data	dried_samples_data_quenching_procedure_foreign	FOREIGN KEY (quenching_procedure) REFERENCES procedures(id) ON DELETE SET NULL
+Dried_Samples_Data	dried_samples_data_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Dried_Samples_Data	dried_samples_data_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Extraction_Data	extraction_data_batch_foreign	FOREIGN KEY (batch) REFERENCES "Batches"(id) ON DELETE SET NULL
+Extraction_Data	extraction_data_dried_weight_unit_foreign	FOREIGN KEY (dried_weight_unit) REFERENCES "SI_Units"(id)
+Extraction_Data	extraction_data_extraction_container_foreign	FOREIGN KEY (extraction_container) REFERENCES "Container_Models"(id) ON DELETE SET NULL
+Extraction_Data	extraction_data_extraction_method_foreign	FOREIGN KEY (extraction_method) REFERENCES "Extraction_Methods"(id)
+Extraction_Data	extraction_data_parent_container_foreign	FOREIGN KEY (parent_container) REFERENCES "Containers"(id)
+Extraction_Data	extraction_data_parent_sample_container_foreign	FOREIGN KEY (parent_sample_container) REFERENCES "Containers"(id)
+Extraction_Data	extraction_data_solvent_volume_unit_foreign	FOREIGN KEY (solvent_volume_unit) REFERENCES "SI_Units"(id) ON DELETE SET NULL
+Extraction_Data	extraction_data_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Extraction_Data	extraction_data_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Extraction_Methods	extraction_methods_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Extraction_Methods	extraction_methods_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Field_Data	field_data_collector_ref_foreign	FOREIGN KEY (collector_ref) REFERENCES "People"(id) ON DELETE SET NULL
+Field_Data	field_data_taxon_ref_foreign	FOREIGN KEY (taxon_ref) REFERENCES "Taxa"(id) ON DELETE SET NULL
+Field_Data	field_data_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Field_Data	field_data_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Injection_Methods	injection_methods_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Injection_Methods	injection_methods_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Instrument_Models	instrument_models_brand_foreign	FOREIGN KEY (brand) REFERENCES "Brands"(id)
+Instrument_Models	instrument_models_instrument_type_foreign	FOREIGN KEY (instrument_type) REFERENCES "Instrument_Types"(id)
+Instrument_Models	instrument_models_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Instrument_Models	instrument_models_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Instrument_Types	instrument_types_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Instrument_Types	instrument_types_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Instruments	instruments_instrument_location_foreign	FOREIGN KEY (instrument_location) REFERENCES "Rooms"(id)
+Instruments	instruments_instrument_model_foreign	FOREIGN KEY (instrument_model) REFERENCES "Instrument_Models"(id)
+Instruments	instruments_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Instruments	instruments_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+MS_Data	ms_data_batch_foreign	FOREIGN KEY (batch) REFERENCES "Batches"(id) ON DELETE SET NULL
+MS_Data	ms_data_injection_method_foreign	FOREIGN KEY (injection_method) REFERENCES "Injection_Methods"(id)
+MS_Data	ms_data_injection_volume_unit_foreign	FOREIGN KEY (injection_volume_unit) REFERENCES "SI_Units"(id)
+MS_Data	ms_data_instrument_used_foreign	FOREIGN KEY (instrument_used) REFERENCES "Instruments"(id)
+MS_Data	ms_data_parent_sample_container_foreign	FOREIGN KEY (parent_sample_container) REFERENCES "Containers"(id)
+MS_Data	ms_data_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+MS_Data	ms_data_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+People_Research_Groups	people_research_groups_person_ref_foreign	FOREIGN KEY (person_ref) REFERENCES "People"(id) ON DELETE CASCADE
+People_Research_Groups	people_research_groups_research_group_ref_foreign	FOREIGN KEY (research_group_ref) REFERENCES "Research_Groups"(id) ON DELETE CASCADE
+Projects	projects_parent_project_foreign	FOREIGN KEY (parent_project) REFERENCES "Projects"(id)
+Projects	projects_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Projects	projects_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Research_Groups	research_groups_university_ref_foreign	FOREIGN KEY (university_ref) REFERENCES "Universities"(id) ON DELETE RESTRICT
+Rooms	rooms_address_foreign	FOREIGN KEY (address) REFERENCES "Addresses"(id)
+Rooms	rooms_building_foreign	FOREIGN KEY (building) REFERENCES "Buildings"(id)
+Rooms	rooms_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Rooms	rooms_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+SI_Units	si_units_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+SI_Units	si_units_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Specimens	specimens_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Specimens	specimens_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+Taxa	taxa_parent_ref_foreign	FOREIGN KEY (parent_ref) REFERENCES "Taxa"(id) ON DELETE RESTRICT
+Universities	universities_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+Universities	universities_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+assets_models	assets_models_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+assets_models	assets_models_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+assets_models_parent_model_id	assets_models_parent_model_id_assets_models_id_foreign	FOREIGN KEY (assets_models_id) REFERENCES assets_models(id) ON DELETE SET NULL
+commercial_products	commercial_products_brand_foreign	FOREIGN KEY (brand) REFERENCES "Brands"(id) ON DELETE SET NULL
+commercial_products	commercial_products_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+commercial_products	commercial_products_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+directus_access	directus_access_policy_foreign	FOREIGN KEY (policy) REFERENCES directus_policies(id) ON DELETE CASCADE
+directus_access	directus_access_role_foreign	FOREIGN KEY (role) REFERENCES directus_roles(id) ON DELETE CASCADE
+directus_access	directus_access_user_foreign	FOREIGN KEY ("user") REFERENCES directus_users(id) ON DELETE CASCADE
+directus_collections	directus_collections_group_foreign	FOREIGN KEY ("group") REFERENCES directus_collections(collection)
+directus_comments	directus_comments_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id) ON DELETE SET NULL
+directus_comments	directus_comments_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+directus_dashboards	directus_dashboards_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id) ON DELETE SET NULL
+directus_files	directus_files_folder_foreign	FOREIGN KEY (folder) REFERENCES directus_folders(id) ON DELETE SET NULL
+directus_files	directus_files_modified_by_foreign	FOREIGN KEY (modified_by) REFERENCES directus_users(id)
+directus_files	directus_files_uploaded_by_foreign	FOREIGN KEY (uploaded_by) REFERENCES directus_users(id)
+directus_flows	directus_flows_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id) ON DELETE SET NULL
+directus_folders	directus_folders_parent_foreign	FOREIGN KEY (parent) REFERENCES directus_folders(id)
+directus_notifications	directus_notifications_recipient_foreign	FOREIGN KEY (recipient) REFERENCES directus_users(id) ON DELETE CASCADE
+directus_notifications	directus_notifications_sender_foreign	FOREIGN KEY (sender) REFERENCES directus_users(id)
+directus_operations	directus_operations_flow_foreign	FOREIGN KEY (flow) REFERENCES directus_flows(id) ON DELETE CASCADE
+directus_operations	directus_operations_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id) ON DELETE SET NULL
+directus_panels	directus_panels_dashboard_foreign	FOREIGN KEY (dashboard) REFERENCES directus_dashboards(id) ON DELETE CASCADE
+directus_panels	directus_panels_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id) ON DELETE SET NULL
+directus_permissions	directus_permissions_policy_foreign	FOREIGN KEY (policy) REFERENCES directus_policies(id) ON DELETE CASCADE
+directus_presets	directus_presets_role_foreign	FOREIGN KEY (role) REFERENCES directus_roles(id) ON DELETE CASCADE
+directus_presets	directus_presets_user_foreign	FOREIGN KEY ("user") REFERENCES directus_users(id) ON DELETE CASCADE
+directus_revisions	directus_revisions_activity_foreign	FOREIGN KEY (activity) REFERENCES directus_activity(id) ON DELETE CASCADE
+directus_revisions	directus_revisions_parent_foreign	FOREIGN KEY (parent) REFERENCES directus_revisions(id)
+directus_revisions	directus_revisions_version_foreign	FOREIGN KEY (version) REFERENCES directus_versions(id) ON DELETE CASCADE
+directus_roles	directus_roles_parent_foreign	FOREIGN KEY (parent) REFERENCES directus_roles(id)
+directus_sessions	directus_sessions_share_foreign	FOREIGN KEY (share) REFERENCES directus_shares(id) ON DELETE CASCADE
+directus_sessions	directus_sessions_user_foreign	FOREIGN KEY ("user") REFERENCES directus_users(id) ON DELETE CASCADE
+directus_settings	directus_settings_project_logo_foreign	FOREIGN KEY (project_logo) REFERENCES directus_files(id)
+directus_settings	directus_settings_public_background_foreign	FOREIGN KEY (public_background) REFERENCES directus_files(id)
+directus_settings	directus_settings_public_favicon_foreign	FOREIGN KEY (public_favicon) REFERENCES directus_files(id)
+directus_settings	directus_settings_public_foreground_foreign	FOREIGN KEY (public_foreground) REFERENCES directus_files(id)
+directus_settings	directus_settings_public_registration_role_foreign	FOREIGN KEY (public_registration_role) REFERENCES directus_roles(id) ON DELETE SET NULL
+directus_settings	directus_settings_storage_default_folder_foreign	FOREIGN KEY (storage_default_folder) REFERENCES directus_folders(id) ON DELETE SET NULL
+directus_shares	directus_shares_collection_foreign	FOREIGN KEY (collection) REFERENCES directus_collections(collection) ON DELETE CASCADE
+directus_shares	directus_shares_role_foreign	FOREIGN KEY (role) REFERENCES directus_roles(id) ON DELETE CASCADE
+directus_shares	directus_shares_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id) ON DELETE SET NULL
+directus_users	directus_users_role_foreign	FOREIGN KEY (role) REFERENCES directus_roles(id) ON DELETE SET NULL
+directus_versions	directus_versions_collection_foreign	FOREIGN KEY (collection) REFERENCES directus_collections(collection) ON DELETE CASCADE
+directus_versions	directus_versions_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id) ON DELETE SET NULL
+directus_versions	directus_versions_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+directus_webhooks	directus_webhooks_migrated_flow_foreign	FOREIGN KEY (migrated_flow) REFERENCES directus_flows(id) ON DELETE SET NULL
+procedure_types	procedure_types_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+procedure_types	procedure_types_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)
+procedures	procedures_commercial_product_foreign	FOREIGN KEY (commercial_product) REFERENCES commercial_products(id) ON DELETE SET NULL
+procedures	procedures_instrument_foreign	FOREIGN KEY (instrument) REFERENCES "Instruments"(id) ON DELETE SET NULL
+procedures	procedures_procedure_type_foreign	FOREIGN KEY (procedure_type) REFERENCES procedure_types(id) ON DELETE SET NULL
+procedures	procedures_user_created_foreign	FOREIGN KEY (user_created) REFERENCES directus_users(id)
+procedures	procedures_user_updated_foreign	FOREIGN KEY (user_updated) REFERENCES directus_users(id)

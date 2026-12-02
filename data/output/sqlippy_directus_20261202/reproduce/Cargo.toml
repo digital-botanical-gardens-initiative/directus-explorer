@@ -1,0 +1,19 @@
+[package]
+name = "directus-schema-lint"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+sqlippy = { git = "https://github.com/connetto-rs/SQLippy", branch = "main" }
+pg_diesel = { git = "https://github.com/connetto-rs/pg_diesel", branch = "main", default-features = false, features = ["postgres-17"] }
+diesel = { git = "https://github.com/diesel-rs/diesel", branch = "main", features = ["postgres"] }
+serde_json = "1"
+anyhow = "1"
+
+[patch.crates-io]
+diesel = { git = "https://github.com/diesel-rs/diesel", branch = "main" }
+sqlparser = { git = "https://github.com/apache/datafusion-sqlparser-rs", branch = "main" }
+
+[profile.dev]
+debug = 0
+incremental = false

@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh the private sample photo gallery nightly
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 Europe/Zurich
+Persistent=true
+
+[Install]
+WantedBy=timers.target

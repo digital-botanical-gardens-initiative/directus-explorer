@@ -1,5 +1,5 @@
 [Unit]
-Description=Private sample photo gallery over SSH
+Description=Private sample photo gallery
 
 [Service]
 Type=simple
@@ -11,7 +11,7 @@ ExecStart=/usr/sbin/nginx -p %h/.local/share/sample-photo-gallery/ -c %h/.local/
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=yes
-RestrictAddressFamilies=AF_UNIX
+RestrictAddressFamilies=AF_UNIX AF_INET
 
 [Install]
 WantedBy=default.target

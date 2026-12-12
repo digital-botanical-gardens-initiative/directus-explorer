@@ -5,9 +5,9 @@ After=sample-photo-gallery.service
 
 [Service]
 Type=oneshot
-WorkingDirectory=%h/.local/share/sample-photo-gallery/app
+WorkingDirectory=/media/data/sample-photo-gallery/app
 UMask=0077
 Nice=10
 IOSchedulingClass=idle
 TimeoutStartSec=3h
-ExecStart=%h/.local/share/sample-photo-gallery/app/.venv/bin/python scripts/sample_gallery/refresh.py
+ExecStart=/media/data/sample-photo-gallery/app/.venv/bin/python scripts/sample_gallery/refresh.py

@@ -15,7 +15,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-BASE = Path.home() / ".local/share/sample-photo-gallery"
+BASE = Path("/media/data/sample-photo-gallery")
 
 
 class UnixHTTPConnection(http.client.HTTPConnection):

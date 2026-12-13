@@ -22,9 +22,11 @@ The gallery NGINX on the Commons server listens on a Unix socket in the service 
 
 Run from the root of a checkout of this repository whose `.env` grants read access to `Field_Data`. The refresh uses that `.env` through a link, the QField map at `/media/data/qfieldcloud_data/data/picture_map.json`, and Docker access to read the photo folders as `www-data` in the `nextcloud_app` container. Each refresh hard-links unchanged pictures from the published snapshot, so it uses extra space only for new or changed pictures.
 
+Everything the gallery uses lives in `/media/data/sample-photo-gallery`, next to the Nextcloud data it copies, because a snapshot holds a full copy of the selected JPEGs. The folder is readable only by the service account. The units and `refresh.py` name this path, so a different location means changing all three.
+
 ```sh
 set -e
-base="$HOME/.local/share/sample-photo-gallery"
+base=/media/data/sample-photo-gallery
 install -d -m 700 "$base" "$base/snapshots" "$HOME/.config/systemd/user"
 rm -rf "$base/app" && install -d -m 700 "$base/app"
 git archive HEAD pyproject.toml uv.lock README.md LICENSE src scripts/sample_gallery | tar -x -C "$base/app"
